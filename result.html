@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Details</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="detail-container" id="detailBox">
+      <h2>Loading details...</h2>
+    </div>
+
+    <script>
+      async function loadDetails() {
+        // Get the 'name' parameter from the URL (e.g., ?name=pikachu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemName = urlParams.get("name");
+
+        const container = document.getElementById("detailBox");
+
+        if (!itemName) {
+          container.innerHTML = `
+                    <h2>No data selected</h2>
+                    <button class="back-btn" onclick="goBack()">Go Back</button>
+                `;
+          return;
+        }
+
+        try {
+          // Fetch the specific details for the clicked item
+          const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${itemName}`,
+          );
+          const data = await response.json();
+
+          // High quality image from the API
+          const imageUrl =
+            data.sprites.other["official-artwork"].front_default ||
+            data.sprites.front_default;
+
+          // Map the types array into a readable string
+          const types = data.types.map((t) => t.type.name).join(", ");
+
+          // Build the detail HTML
+          container.innerHTML = `
+                    <img src="${imageUrl}" alt="${data.name}">
+                    <h2>${data.name}</h2>
+                    <p><strong>Altura:</strong> ${data.height / 10} m</p>
+                    <p><strong>Peso:</strong> ${data.weight / 10} kg</p>
+                    <p><strong>Tipo(s):</strong> <span style="text-transform: capitalize;">${types}</span></p>
+                    
+                    <button class="back-btn" onclick="goBack()">Atrás</button>
+                `;
+        } catch (error) {
+          console.error("Error fetching details:", error);
+          container.innerHTML = `
+                    <h2>Error loading details.</h2>
+                    <button class="back-btn" onclick="goBack()">Atrás</button>
+                `;
+        }
+      }
+
+      function goBack() {
+        window.location.href = "search.html";
+      }
+
+      // Initialize when the page loads
+      window.onload = loadDetails;
+    </script>
+  </body>
+</html>

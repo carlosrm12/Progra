@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Bienvenido</h2>
+      <input type="text" id="username" placeholder="Usuario" />
+      <input type="password" id="password" placeholder="Contraseña" />
+      <button onclick="handleLogin()">Iniciar Sesión</button>
+      <p id="error-msg" style="color: red; display: none; margin-top: 15px">
+        Usuario o contraseña invalido.
+      </p>
+    </div>
+
+    <script>
+      function handleLogin() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+
+        if (user === "admin" && pass === "admin") {
+          window.location.href = "search.html";
+        } else {
+          document.getElementById("error-msg").style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
